@@ -29,7 +29,7 @@ Let's break things down:
   * *Default*: `0`
 
 # Lua Scripts
-Editing of dialogue is done using Lua-Scripts. If you are unfamiliar with Lua you can take a look their documentation here: https://www.lua.org/manual/. This may seem daunting, but a lot of functionality we are interested in will not require any in-depth knowledge of lua.  
+Editing of dialogue is done using Lua-Scripts. If you are unfamiliar with Lua you can take a look their documentation here: https://www.lua.org/manual/.
 
 Script files should contain a `replace(str)` function, taking the current line as an argument and returning the replacement:
 ```lua

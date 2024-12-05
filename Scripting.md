@@ -33,7 +33,7 @@ Editing of dialogue is done using Lua-Scripts. If you are unfamiliar with Lua yo
 
 Script files should contain a `replace(str)` function, taking the current line as an argument and returning the replacement:
 ```lua
-function replace(text) -- This is the function called by DDR
+function replace(text)
   -- edit text here
   return text
 end

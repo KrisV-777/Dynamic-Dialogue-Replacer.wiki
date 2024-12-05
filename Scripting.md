@@ -22,7 +22,7 @@ Let's break things down:
   * One of the following:
     * `0` - Always execute the script for any dialogue
     * `1` - Only execute the script for player dialogue (Topics)
-    * `2` - Only execute the script for NPC ialogue (Topic Info Responses)
+    * `2` - Only execute the script for NPC dialogue (Topic Info Responses)
 * speaker: Only execute the script when this actor is talking / being talked to by the player
   * *Default*: `0`
 * target: Only execute the script when this actor is being talked to

@@ -38,7 +38,7 @@ Let's break things down:
     * Independent to if the other topic is valid (passes its conditions)
   * *Default*: `[]`
 * conditions: The conditions to run against the speaker.
-  * More info on conditions can be found on a separate wiki page.
+  * More info on conditions can be found on the [Conditions Wiki-Page](https://github.com/Scrabx3/Dynamic-Dialogue-Replacer/wiki/Conditions)..
   * *Default*: `[]`
 * proceed: If this edit allows further edits by other configurations (does not consumes the editing process)
   * *Default*: `true`

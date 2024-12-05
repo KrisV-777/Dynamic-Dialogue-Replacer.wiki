@@ -41,7 +41,7 @@ Let's break things down:
       * `[VOICE_MOD_FILE]`: The name of the plugin that last edited this voice type.  E.g. `Skyrim.esm`
     * *Default*: `""`
 * conditions: The conditions to run against the speaker.
-  * More info on conditions can be found on a separate wiki page.
+  * More info on conditions can be found on the [Conditions Wiki-Page](https://github.com/Scrabx3/Dynamic-Dialogue-Replacer/wiki/Conditions).
   * *Default*: `[]`
 * voices: Shorthand for [GetIsVoiceType](https://ck.uesp.net/wiki/GetIsVoiceType) condition
   * *Default*: `[]`

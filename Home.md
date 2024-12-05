@@ -5,7 +5,7 @@ Dynamic-Dialogue-Replacer (DDR) is a framework that allows dynamic manipulation 
 * Topic Editing: Hide, Replace or Inject new Dialogue Topics for the player to use in dialogue.
 
 # File Structure:
-Configuration files for DDR are written in `YAML` and placed in `Data/SKSE/DynamicDialogueReplacer/`:
+Configuration files for DDR are written in `YAML`. The `config.yml` files should be placed in `Data/SKSE/DynamicDialogueReplacer/`:
 ```yaml
 Version: 1
 
@@ -24,3 +24,5 @@ topics:
 ```
 * The version field is the version of the parser to use. Should be the same as in the example
 * Information on how to implement each feature-node can be found on their respective wiki pages
+
+Ensure to check the `DynamicDialogueReplacer.log` file in your SKSE log-directory to make sure all overrides are loaded.

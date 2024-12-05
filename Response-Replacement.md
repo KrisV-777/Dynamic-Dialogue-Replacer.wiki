@@ -1,4 +1,4 @@
-Response replacement focuses entirely on editing the NPC responses of a `Dialogue Topic`. As such, their area of operation are TopicInfo objects.
+Response replacement focuses entirely on editing the NPC responses of a Dialogue Topic. As such, their area of operation are TopicInfo objects.
 
 # File Structure
 The `.yml` section for this editing type is `topicInfos`:

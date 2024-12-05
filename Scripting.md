@@ -60,7 +60,7 @@ Lua scripts have access to the following parts of the Lua standard library:
 
 You can find documentation on all of these in the Lua documentation (https://www.lua.org/manual/).
 
-## Additional Library Functions & Properties
+## Additional Functions & Properties
 These are functions & properties DDR provides, allowing limited interaction with Skyrim/DDR:
 
 ### Functions

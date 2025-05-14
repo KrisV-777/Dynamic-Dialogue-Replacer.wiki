@@ -4,7 +4,7 @@ This page explains how to use DDR to dynamically replace these Topic Infos at ru
 
 ---
 
-## File Structure
+# File Structure
 
 To edit Topic Infos, add a `topicInfos` sequence node to your YAML configuration file. Each item in this list defines a Topic Info you wish to modify:
 
@@ -29,13 +29,13 @@ topicInfos:
 
 ---
 
-## Field Breakdown
+# Field Breakdown
 
-### `id`
+## `id`
 
 The Form ID of the Topic Info you want to edit, written in the format `0xFORMID|PluginName`.
 
-### `responses`
+## `responses`
 
 A list of replacement entries for each NPC response line. These are applied in order—i.e., the first object edits the first original response, the second edits the second, and so on.
 
@@ -60,22 +60,18 @@ Each response object can include:
 
   *Default: `""`*
 
-
-
-### `conditions`
+## `conditions`
 
 A list of conditions (in Papyrus-like syntax) that must be met for the replacement to apply.  
 See the [Conditions Wiki Page](https://github.com/Scrabx3/Dynamic-Dialogue-Replacer/wiki/Conditions) for more details.  
 *Default: `[]`*
 
-
-### `voices`
+## `voices`
 
 Shorthand for applying a [GetIsVoiceType](https://ck.uesp.net/wiki/GetIsVoiceType) condition. List the Form IDs of allowed voice types here.  
 *Default: `[]`*
 
-
-### `random`
+## `random`
 
 If `true` and there is more than 1 (valid) replacement available for this topic, randomly select one of them.  
 If `false` this response will be selected immediately and consume the replacement.
@@ -83,9 +79,7 @@ If `false` this response will be selected immediately and consume the replacemen
 
 *Default: `false`*
 
-
-
-### `cut`
+## `cut`
 
 If the number of replacement responses is fewer than the original Topic Info has, setting this to `true` removes the extra original responses.  
 If `false`, the unmatched responses are kept unchanged.  

@@ -5,8 +5,8 @@
 
 DDR is split into three major feature categories, each with its own purpose and functionality:
 
-* **[Topic Infos](https://github.com/Scrabx3/Dynamic-Dialogue-Replacer/wiki/Response-Replacement)**: Replace or modify existing NPC dialogue lines and voice assets.
-* **[Topics](https://github.com/Scrabx3/Dynamic-Dialogue-Replacer/wiki/Topic-Editing)**: Hide, replace, or inject new dialogue topics that players can use during conversations.
+* **[Topic Infos](https://github.com/Scrabx3/Dynamic-Dialogue-Replacer/wiki/Topic-Infos)**: Replace or modify existing NPC dialogue lines and voice assets.
+* **[Topics](https://github.com/Scrabx3/Dynamic-Dialogue-Replacer/wiki/Topics)**: Hide, replace, or inject new dialogue topics that players can use during conversations.
 * **[Text Replacement (Script)](https://github.com/Scrabx3/Dynamic-Dialogue-Replacer/wiki/Scripting)**: Use Lua scripts to dynamically change dialogue text during gameplay.
 
 Each section is explained in detail on its dedicated page. If you're new to DDR, continue reading to learn about the universal file structure used across all feature types.
@@ -44,8 +44,8 @@ Be sure to check the `DynamicDialogueReplacer.log` file in your SKSE log directo
 
 Depending on what you want to achieve, continue to one of the following sections:
 
-* **[Topic Infos](https://github.com/Scrabx3/Dynamic-Dialogue-Replacer/wiki/Response-Replacement)** — Modify or replace existing dialogue lines and voice files.
-* **[Topics](https://github.com/Scrabx3/Dynamic-Dialogue-Replacer/wiki/Topic-Editing)** — Add, hide, or override dialogue topics used in conversations.
+* **[Topic Infos](https://github.com/Scrabx3/Dynamic-Dialogue-Replacer/wiki/Topic-Infos)** — Modify or replace existing dialogue lines and voice files.
+* **[Topics](https://github.com/Scrabx3/Dynamic-Dialogue-Replacer/wiki/Topics)** — Add, hide, or override dialogue topics used in conversations.
 * **[Text Replacement (Script)](https://github.com/Scrabx3/Dynamic-Dialogue-Replacer/wiki/Scripting)** — Use Lua scripts to dynamically alter dialogue text at runtime.
 
 ---

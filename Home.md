@@ -1,28 +1,51 @@
-Dynamic-Dialogue-Replacer (DDR) is a framework that allows dynamic manipulation and editing of dialogue from both player and NPC alike. The frameworks functionality is divided into 3 major sections:
 
-* Response Replacement: Replace Topic Info Responses (NPC Dialogue), both Text and Voice Files can be repalced this way.
-* Scripting: You can change Dialogue (from both player and NPC responses) using a Lua-script.
-* Topic Editing: Hide, Replace or Inject new Dialogue Topics for the player to use in dialogue.
+# Dynamic Dialogue Replacer (DDR)
 
-# File Structure:
-Configuration files for DDR are written in `YAML`. The `config.yml` files should be placed in `Data/SKSE/DynamicDialogueReplacer/`:
+**Dynamic Dialogue Replacer (DDR)** is a modding framework that enables runtime manipulation and editing of in-game dialogue using simple `.yaml` configuration files—**no plugin required**.
+
+DDR is split into three major feature categories, each with its own purpose and functionality:
+
+* **[Topic Infos](https://github.com/Scrabx3/Dynamic-Dialogue-Replacer/wiki/Response-Replacement)**: Replace or modify existing NPC dialogue lines and voice assets.
+* **[Topics](https://github.com/Scrabx3/Dynamic-Dialogue-Replacer/wiki/Topic-Editing)**: Hide, replace, or inject new dialogue topics that players can use during conversations.
+* **[Text Replacement (Script)](https://github.com/Scrabx3/Dynamic-Dialogue-Replacer/wiki/Scripting)**: Use Lua scripts to dynamically change dialogue text during gameplay.
+
+Each section is explained in detail on its dedicated page. If you're new to DDR, continue reading to learn about the universal file structure used across all feature types.
+
+---
+
+## File Structure
+
+All DDR configuration files are written in **YAML** and must follow a specific structure. Regardless of which feature you're using, every file must begin with a `Version` field, which determines how DDR parses the rest of the file:
+
 ```yaml
 Version: 1
-
-topicInfos:
-  - Response1
-  - Response2
-  - ...
-scripts:
-  - Script1
-  - Script2
-  - ...
-topics:
-  - Topic1
-  - Topic2
-  - ...
 ```
-* The version field is the version of the parser to use. Should be the same as in the example
-* Information on how to implement each feature-node can be found on their respective wiki pages
 
-Ensure to check the `DynamicDialogueReplacer.log` file in your SKSE log-directory to make sure all overrides are loaded.
+Make sure this version number matches the documentation you're following—this wiki assumes you're using `Version: 1`.
+
+To get started, create a new `.yml` file inside the following folder:
+
+```
+Data/SKSE/DynamicDialogueReplacer/
+```
+
+You can name your file anything you like. The minimal required structure looks like this:
+
+```yaml
+Version: 1
+# Add your configuration here
+```
+
+Be sure to check the `DynamicDialogueReplacer.log` file in your SKSE log directory to verify that your file is being loaded correctly.
+
+---
+
+## Next Steps
+
+Depending on what you want to achieve, continue to one of the following sections:
+
+* **[Topic Infos](https://github.com/Scrabx3/Dynamic-Dialogue-Replacer/wiki/Response-Replacement)** — Modify or replace existing dialogue lines and voice files.
+* **[Topics](https://github.com/Scrabx3/Dynamic-Dialogue-Replacer/wiki/Topic-Editing)** — Add, hide, or override dialogue topics used in conversations.
+* **[Text Replacement (Script)](https://github.com/Scrabx3/Dynamic-Dialogue-Replacer/wiki/Scripting)** — Use Lua scripts to dynamically alter dialogue text at runtime.
+
+---

@@ -99,9 +99,9 @@ A list of **Response Topic** Form IDs to inject, adding new dialogue options to 
 
 ## `conditions`
 
-Conditions that must pass for this topic edit to apply.
+A list of conditions (in Papyrus-like syntax) that must be met for this topic edit to apply.  
+See the [Conditions Wiki Page](https://github.com/Scrabx3/Dynamic-Dialogue-Replacer/wiki/Conditions) for more details.  
 *Default: `[]`*
-Refer to the [[Conditions Wiki Page](https://github.com/Scrabx3/Dynamic-Dialogue-Replacer/wiki/Conditions)](https://github.com/Scrabx3/Dynamic-Dialogue-Replacer/wiki/Conditions) for syntax and examples.
 
 ## `proceed`
 

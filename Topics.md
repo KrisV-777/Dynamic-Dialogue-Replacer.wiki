@@ -124,7 +124,7 @@ If `true`, this hides the affected topic (removing it from available player choi
 *Default: `false`*
 
 
-## Valid Configuration Requirements
+# Valid Configuration Requirements
 
 A topic entry is considered **valid** if all of the following are true:
 

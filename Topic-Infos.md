@@ -33,11 +33,11 @@ topicInfos:
 
 ## `id`
 
-The Form ID of the Topic Info you want to edit, written in the format `0xFORMID|PluginName`.
+The Form ID of the Topic Info you want to edit, written in the format `0xFORMID|PluginName`. **Required**
 
 ## `responses`
 
-A list of replacement entries for each NPC response line. These are applied in order—i.e., the first object edits the first original response, the second edits the second, and so on.
+A list of replacement entries for each NPC response line (at least 1). These are applied in order—i.e., the first object edits the first original response, the second edits the second, and so on.
 
 Each response object can include:
 
@@ -60,6 +60,8 @@ Each response object can include:
 
   *Default: `""`*
 
+**Required**
+
 ## `conditions`
 
 A list of conditions (in Papyrus-like syntax) that must be met for the replacement to apply.  
@@ -75,7 +77,7 @@ Shorthand for applying a [GetIsVoiceType](https://ck.uesp.net/wiki/GetIsVoiceTyp
 
 If `true` and there is more than 1 (valid) replacement available for this topic, randomly select one of them.  
 If `false` this response will be selected immediately and consume the replacement.
-* If there are 2 or more (valid) responses which have this field set to `false`, the response winning the conflict is unspecified.   
+> ⚠️ If there are 2 or more (valid) responses which have this field set to `false`, the response winning the conflict is unspecified.   
 
 *Default: `false`*
 
@@ -83,9 +85,9 @@ If `false` this response will be selected immediately and consume the replacemen
 
 If the number of replacement responses is fewer than the original Topic Info has, setting this to `true` removes the extra original responses.  
 If `false`, the unmatched responses are kept unchanged.  
-* **Example**: Replacing a topic info with 4 responses, but only listing 3 responses in the `responses` field:
-  * If `true`, the fourth will be removed from the Topic Info.
-  * If `false`, the fourth response will be kept unchanged (as if there was a fourth item in your `responses` section with `keep = true`)
+> **Example**: Replacing a topic info with 4 responses, but only listing 3 responses in the `responses` field:
+>  * If `true`, the fourth will be removed from the Topic Info.
+>  * If `false`, the fourth response will be kept unchanged (as if there was a fourth item in your `responses` section with `keep = true`)
 
 *Default: `true`*
 

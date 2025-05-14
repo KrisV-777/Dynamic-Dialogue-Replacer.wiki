@@ -1,115 +1,128 @@
-Scripting allows for fine-tuned manipulation of dialogue text, both NPC and Player related. It allows, for example, to remove all vowels from all dialogue in the game.
+**Scripting** allows for dynamic and fine-tuned editing of any dialogue string shown in-game. Scripts are written in **Lua** and executed at runtime for each line of dialogue, enabling context-sensitive and state-aware text manipulation.
+
+---
 
 # File Structure
-The `.yml` section for this editing type is `scripts`:
+
+To use scripting in your configuration, add a `scripts` section to your YAML file:
+
 ```yaml
 scripts:
-  - Script1
-  - Script2
-  - ...
+  - script: myScript.lua
+    speaker: 0x198BA|Skyrim.esm
+    target: 0x14|Skyrim.esm
+    type: 0
+
+  - script: ...
 ```
-Each Script object is defined as follows:
-```yaml
-script: myScript.lua
-speaker: 0x198BA|Skyrim.esm
-target: 0x14|Skyrim.esm
-type: 0
-```
-Let's break things down:
-* **script**: The script file which contains the replacement function.
-  * Relative to `Data/SKSE/DynamicDialogueReplacer/Scripts` (i.e. the `Scripts` folder next to where you should place the `.yml` file).
-* **type**: The dialogue type (NPC Response/Player Dialogue) at which the script is called
-  * One of the following:
-    * `0` - Always execute the script for any dialogue
-    * `1` - Only execute the script for player dialogue (Topics)
-    * `2` - Only execute the script for NPC dialogue (Topic Info Responses)
-* speaker: Only execute the script when this actor is talking / being talked to by the player
-  * *Default*: `0`
-* target: Only execute the script when this actor is being talked to
-  * *Default*: `0`
+
+---
+
+# Field Breakdown
+
+## `script`
+
+The name of the Lua script file to execute.
+
+* This is relative to `Data/SKSE/DynamicDialogueReplacer/Scripts/`.
+  **Required**
+
+## `type`
+
+Specifies when the script should run, based on the dialogue type:
+
+* `0` – Run on **any** dialogue line (default)
+* `1` – Run **only** for player dialogue (Topics)
+* `2` – Run **only** for NPC dialogue (Topic Info responses)
+
+## `speaker`
+
+Only run the script if this Form ID is the **speaker** (or the person being talked to).
+*Default: `0`* (always applies)
+
+## `target`
+
+Only run the script if this Form ID is the **target** (the person being spoken to).
+*Default: `0`* (always applies)
+
+
+---
 
 # Lua Scripts
-Editing of dialogue is done using Lua-Scripts. If you are unfamiliar with Lua you can take a look their documentation here: https://www.lua.org/manual/.
 
-Script files should contain a `replace(str)` function, taking the current line as an argument and returning the replacement:
+Lua scripts must define a function called `replace(text)` which receives the current dialogue string and returns the edited version:
+
 ```lua
 function replace(text)
-  -- edit text here
+  -- modify the text as needed
   return text
 end
 ```
-Scripts are executed consecutively, meaning the result of the first script will be the input of the second one and so forth.  
 
-Another interesting detail is that script instances preserve their environment. Meaning you can utilize stateful operations, such as counting how many times a replacement operation has been executed:
+## Stateful Scripts
+
+Lua environments are **preserved between executions**, meaning you can store state across calls:
+
 ```lua
-counter = 0 -- Initialize a counter variable
+counter = 0
 
 function replace(text)
   counter = counter + 1
-  return tostring(counter) -- Display how often this function has been called
+  return tostring(counter)
 end
 ```
 
-## Standard Library Functions
-Lua scripts have access to the following parts of the Lua standard library:
-- Basic Functions
-- Package/Module Functions
-- String Manipulation Functions
-- Table Functions
-- Math Functions
+This example replaces dialogue with an incrementing number on each execution.
 
-You can find documentation on all of these in the Lua documentation (https://www.lua.org/manual/).
+---
 
-## Additional Functions & Properties
-These are functions & properties DDR provides, allowing limited interaction with Skyrim/DDR:
+## Standard Library Support
+
+Scripts have access to the following Lua standard library components:
+
+* Basic Functions
+* String Functions
+* Table Functions
+* Math Functions
+* Package/Module Functions
+
+For reference: [[Lua 5.1 Manual](https://www.lua.org/manual/5.1/)](https://www.lua.org/manual/5.1/)
+
+---
+
+## DDR-Provided API
+
+In addition to Lua’s standard library, DDR provides extra **functions and properties** to interact with the Skyrim runtime.
 
 ### Functions
-* `get_formid(formid: Number, modname: String) -> Number`
-  * Full formid of the object with `formid` in `modname`
-  * `0` otherwise
-* `has_keyword(formid: Number, keyword_name: String) -> Number`
-  * `1` if the object referenced by `formid` has a keyword with the editor id `keyword_name`
-  * `0` if it does not
-  * `-1` if the formid is invalid or the object is now a valid keyword-object (eg Statics)
-* `is_in_faction(formid: Number, faction_formid: Number) -> Numbe`
-  * `1` if the object referenced by formid is in a faction with the id `faction_formid`
-  * `0` if it does not
-  * `-1` if either of the forms does not exist or is of incorrect type 
-* `has_magic_effect(formid: Number, mgeff_formid: Number) -> Number`
-  * `1` if the object referenced by formid has a magic effect with the id `faction_formid`
-  * `0` if it does not
-  * `-1` if either of the forms does not exist or is of incorrect type 
-* `get_relationship_rank(formid1: Number, formid2: Number) -> String`
-  * `"kLover"`
-  * `"kAlly"`
-  * `"kConfidant"`
-  * `"kFriend"`
-  * `"kAcquaintance"`
-  * `"kRival"`
-  * `"kFoe"`
-  * `"kEnemy"`
-  * `"kArchnemesis"`
-  * `""` if formid1 or formid2 does not exist or is not an actor
-* `get_sex(formid: Number) -> Number`
-  * `0` if the actor is male
-  * `1` if the actor is female
-  * `-1` if the form does not exist or does not reference an actor
-* `get_name(formid: Number) -> String`
-  * the name of the object
-  * "" if the form does not exist (or has no name)
-* `send_mod_event(event: String, strArg: String, numArg: Number, formid: Number) -> Void`
-  * sends a mod event of type event_str with strArg, numArg and the form referenced by formid
-  * Use with "RegisterForModEvent" in a Papyrus script
-* `log_info(message: String) -> Void`
-  * prints a log info into the DynamicDialogueReplacer.log file
-* `log_error(message: String) -> Void`
-  * prints an error into the DynamicDialogueReplacer.log file
+
+| Function                                        | Description                                                        |
+| ----------------------------------------------- | ------------------------------------------------------------------ |
+| `get_formid(formid, modname)`                   | Returns full Form ID of an object, or `0` if invalid               |
+| `has_keyword(formid, keyword_name)`             | Returns `1` if form has keyword, `0` if not, `-1` if invalid       |
+| `is_in_faction(formid, faction_formid)`         | Returns `1` if in faction, `0` if not, `-1` if invalid             |
+| `has_magic_effect(formid, mgeff_formid)`        | Same format as above                                               |
+| `get_relationship_rank(formid1, formid2)`       | Returns relationship as one of: `kLover`, `kAlly`, `kFriend`, etc. |
+| `get_sex(formid)`                               | Returns `0` = male, `1` = female, `-1` = invalid                   |
+| `get_name(formid)`                              | Returns the name of the object, or `""` if unnamed/invalid         |
+| `send_mod_event(event, strArg, numArg, formid)` | Sends a mod event to Papyrus (requires `RegisterForModEvent`)      |
+| `log_info(message)`                             | Writes an info message to `DynamicDialogueReplacer.log`            |
+| `log_error(message)`                            | Writes an error message to `DynamicDialogueReplacer.log`           |
+
+---
 
 ### Properties
-* `context`: The context of the conversation
-  * `1` for Topics
-  * `2` for NPC Dialogue
-* `speaker_id`: The actor currently speaking (or currently in conversation with the player)
-* `target_id`: The actor that is being spoken to
 
+| Property     | Description                                                           |
+| ------------ | --------------------------------------------------------------------- |
+| `context`    | `1` for player dialogue (Topics), `2` for NPC responses (Topic Infos) |
+| `speaker_id` | Form ID of the speaking actor                                         |
+| `target_id`  | Form ID of the actor being spoken to                                  |
 
+---
+
+This scripting system is powerful for building dynamic and immersive dialogue experiences. For debugging or development, be sure to check the `DynamicDialogueReplacer.log` file in your SKSE logs folder.
+
+---
+
+Let me know if you’d like a quick-start Lua template or example script collection to link at the bottom of this page!

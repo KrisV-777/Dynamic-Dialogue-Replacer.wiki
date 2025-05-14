@@ -23,9 +23,9 @@ scripts:
 ## `script`
 
 The name of the Lua script file to execute.
+* Relative to `Data/SKSE/DynamicDialogueReplacer/Scripts/`.  
 
-* This is relative to `Data/SKSE/DynamicDialogueReplacer/Scripts/`.
-  **Required**
+**Required**
 
 ## `type`
 
@@ -37,12 +37,12 @@ Specifies when the script should run, based on the dialogue type:
 
 ## `speaker`
 
-Only run the script if this Form ID is the **speaker** (or the person being talked to).
+Only run the script if this Form ID is the **speaker** (or the person being talked to).  
 *Default: `0`* (always applies)
 
 ## `target`
 
-Only run the script if this Form ID is the **target** (the person being spoken to).
+Only run the script if this Form ID is the **target** (the person being spoken to).  
 *Default: `0`* (always applies)
 
 

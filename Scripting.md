@@ -86,7 +86,7 @@ Scripts have access to the following Lua standard library components:
 * Math Functions
 * Package/Module Functions
 
-For reference: [[Lua 5.1 Manual](https://www.lua.org/manual/5.1/)](https://www.lua.org/manual/5.1/)
+For reference: [Lua 5.1 Manual](https://www.lua.org/manual/5.1/)
 
 ---
 
@@ -96,18 +96,18 @@ In addition to Lua’s standard library, DDR provides extra **functions and prop
 
 ### Functions
 
-| Function                                        | Description                                                        |
-| ----------------------------------------------- | ------------------------------------------------------------------ |
-| `get_formid(formid, modname)`                   | Returns full Form ID of an object, or `0` if invalid               |
-| `has_keyword(formid, keyword_name)`             | Returns `1` if form has keyword, `0` if not, `-1` if invalid       |
-| `is_in_faction(formid, faction_formid)`         | Returns `1` if in faction, `0` if not, `-1` if invalid             |
-| `has_magic_effect(formid, mgeff_formid)`        | Same format as above                                               |
-| `get_relationship_rank(formid1, formid2)`       | Returns relationship as one of: `kLover`, `kAlly`, `kFriend`, etc. |
-| `get_sex(formid)`                               | Returns `0` = male, `1` = female, `-1` = invalid                   |
-| `get_name(formid)`                              | Returns the name of the object, or `""` if unnamed/invalid         |
-| `send_mod_event(event, strArg, numArg, formid)` | Sends a mod event to Papyrus (requires `RegisterForModEvent`)      |
-| `log_info(message)`                             | Writes an info message to `DynamicDialogueReplacer.log`            |
-| `log_error(message)`                            | Writes an error message to `DynamicDialogueReplacer.log`           |
+| Function                                        | Description |
+| ----------------------------------------------- | ------------------------------------------------------------------------ |
+| `get_formid(formid, modname)`                   | Returns full Form ID of an object, or `0` if invalid args                |
+| `has_keyword(formid, keyword_name)`             | Returns `1` if form has keyword, `0` if not, `-1` if invalid args        |
+| `is_in_faction(formid, faction_formid)`         | Returns `1` if in faction, `0` if not, `-1` if invalid args              |
+| `has_magic_effect(formid, mgeff_formid)`        | Returns `1` if magic effect is present, `0` if not, `-1` if invalid args |
+| `get_relationship_rank(formid1, formid2)`       | Returns one of: `kLover`, `kAlly`, `kConfidant`, `kFriend`, `kAcquaintance`, `kRival`, `kFoe`, `kEnemy`, `kArchnemesis`, `""` |
+| `get_sex(formid)`                               | Returns `0` = male, `1` = female, `-1` = invalid                         |
+| `get_name(formid)`                              | Returns the name of the object, or `""` if unnamed/invalid               |
+| `send_mod_event(event, strArg, numArg, formid)` | Sends a mod event to Papyrus (receive using `RegisterForModEvent`)       |
+| `log_info(message)`                             | Writes an info message to `DynamicDialogueReplacer.log`                  |
+| `log_error(message)`                            | Writes an error message to `DynamicDialogueReplacer.log`                 |
 
 ---
 
@@ -119,10 +119,3 @@ In addition to Lua’s standard library, DDR provides extra **functions and prop
 | `speaker_id` | Form ID of the speaking actor                                         |
 | `target_id`  | Form ID of the actor being spoken to                                  |
 
----
-
-This scripting system is powerful for building dynamic and immersive dialogue experiences. For debugging or development, be sure to check the `DynamicDialogueReplacer.log` file in your SKSE logs folder.
-
----
-
-Let me know if you’d like a quick-start Lua template or example script collection to link at the bottom of this page!

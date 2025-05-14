@@ -1,5 +1,3 @@
-# Topic Infos
-
 **Topic Infos** refer to individual spoken lines from NPCs—whether as responses to player dialogue, lines in scenes, combat barks, or other voiced interactions. In essence, any time an NPC says something aloud, a Topic Info is being used.
 
 This page explains how to use DDR to dynamically replace these Topic Infos at runtime.

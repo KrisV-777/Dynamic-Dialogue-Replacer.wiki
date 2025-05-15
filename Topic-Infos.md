@@ -33,7 +33,8 @@ topicInfos:
 
 ## `id`
 
-The Form ID of the Topic Info you want to edit, written in the format `0xFORMID|PluginName`. **Required**
+The Form ID of the Topic Info you want to edit, written in the format `0xFORMID|PluginName`.  
+**Required**
 
 ## `responses`
 

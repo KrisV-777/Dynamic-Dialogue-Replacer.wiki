@@ -66,6 +66,7 @@ The Form ID of a new **Response Topic** to replace the `affects` Topic with.
 >   * (Topic Info) *NPC*: I know you, you're not getting in.
 >     * (Topic 3) *You*: I understand. Goodbye.
 >     * (Topic 4) *You*: Then prepare to die.  
+>
 > ⚠️ If the `id` field is left out, all occurrences of this topic will be edited, independent of its parent topic.
 *Default: `0`*
 
@@ -92,8 +93,7 @@ A list of **Response Topic** Form IDs to inject, adding new dialogue options to 
 >   * (Topic Info) *NPC*: I know you, you're not getting in.
 >     * (Topic 7) *You*: Trains are amazing.  
 >     * (Topic 3) *You*: I understand. Goodbye.
->     * (Topic 4) *You*: Then prepare to die.  
-> ⚠️ Injections only occur if there is at least one other valid topic available (regardless of whether it passes its own conditions).
+>     * (Topic 4) *You*: Then prepare to die.
 *Default: `[]`*
 
 ## `conditions`

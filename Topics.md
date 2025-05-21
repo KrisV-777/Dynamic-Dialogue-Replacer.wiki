@@ -93,7 +93,10 @@ A list of **Response Topic** Form IDs to inject, adding new dialogue options to 
 >   * (Topic Info) *NPC*: I know you, you're not getting in.
 >     * (Topic 7) *You*: Trains are amazing.  
 >     * (Topic 3) *You*: I understand. Goodbye.
->     * (Topic 4) *You*: Then prepare to die.
+>     * (Topic 4) *You*: Then prepare to die.  
+> 
+> ⚠️ Injections only occur if there is at least one other valid topic available (regardless of whether it passes its own conditions).  
+
 *Default: `[]`*
 
 ## `conditions`
@@ -118,8 +121,8 @@ If `true`, the edit only applies if there's at least one pre-existing valid play
 
 If `true`, this hides the affected topic (removing it from available player choices).
 
-> ⚠️ This option always consumes the editing process.
-> ⚠️ If the `id` field is left out, all occurrences of this topic will be edited, independent of its parent topic.
+> ⚠️ This option always consumes the editing process.  
+> ⚠️ If the `id` field is left out, all occurrences of this topic will be edited, independent of its parent topic.  
 
 *Default: `false`*
 

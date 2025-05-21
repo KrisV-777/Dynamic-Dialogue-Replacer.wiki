@@ -1,7 +1,7 @@
 
 # Dynamic Dialogue Replacer (DDR)
 
-**Dynamic Dialogue Replacer (DDR)** is a modding framework that enables runtime manipulation and editing of in-game dialogue using simple `.yaml` configuration files—**no plugin required**.
+**Dynamic Dialogue Replacer (DDR)** is a modding framework that enables runtime manipulation and editing of in-game dialogue using simple `.yaml` configuration files, **no plugin required**.
 
 DDR is split into three major feature categories, each with its own purpose and functionality:
 

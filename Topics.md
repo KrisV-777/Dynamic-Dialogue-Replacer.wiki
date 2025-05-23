@@ -67,7 +67,8 @@ The Form ID of a new **Response Topic** to replace the `affects` Topic with.
 >     * (Topic 3) *You*: I understand. Goodbye.
 >     * (Topic 4) *You*: Then prepare to die.  
 >
-> ⚠️ If the `id` field is left out, all occurrences of this topic will be edited, independent of its parent topic.
+> ⚠️ If the `id` field is left out, all occurrences of this topic will be edited, independent of its parent topic.  
+
 *Default: `0`*
 
 ## `text`

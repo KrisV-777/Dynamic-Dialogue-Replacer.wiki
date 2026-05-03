@@ -1,5 +1,3 @@
-# Text Replacement Tags
-
 Dynamic Dialogue Replacer supports inline text replacement tags in dialogue strings. These tags are resolved at runtime against live game data, letting you embed actor names, relationship labels, global variable values, and more directly in your replacement text. This system is a direct alternative to the default [text replacement](https://ck.uesp.net/wiki/Text_Replacement).
 
 Tags use angle bracket syntax: `<Root=Argument>` or `<Root.Subtag=Argument>`.

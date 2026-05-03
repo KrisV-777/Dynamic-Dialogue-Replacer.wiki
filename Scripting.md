@@ -101,10 +101,13 @@ In addition to Lua’s standard library, DDR provides extra **functions and prop
 | `get_formid(formid, modname)`                   | Returns full Form ID of an object, or `0` if invalid args                |
 | `has_keyword(formid, keyword_name)`             | Returns `1` if form has keyword, `0` if not, `-1` if invalid args        |
 | `is_in_faction(formid, faction_formid)`         | Returns `1` if in faction, `0` if not, `-1` if invalid args              |
+| `get_faction_rank(formid, faction_formid)`      | Returns the faction rank of this actor, `-1` if invalid args             |
 | `has_magic_effect(formid, mgeff_formid)`        | Returns `1` if magic effect is present, `0` if not, `-1` if invalid args |
 | `get_relationship_rank(formid1, formid2)`       | Returns one of: `kLover`, `kAlly`, `kConfidant`, `kFriend`, `kAcquaintance`, `kRival`, `kFoe`, `kEnemy`, `kArchnemesis`, `""` |
 | `get_sex(formid)`                               | Returns `0` = male, `1` = female, `-1` = invalid                         |
 | `get_name(formid)`                              | Returns the name of the object, or `""` if unnamed/invalid               |
+| `read_text_file(path)`                              | Read and return the contents of a text file. Path relative to `Data\\SKSE\\DynamicDialogueReplacer`. Returns `""` is the path is invalid.              |
+| `read_json_file(path)`                              | Parse a json file and return its contents as a lua object. Path relative to `Data\\SKSE\\DynamicDialogueReplacer`. Returns `nil` if the path is invalid.             |
 | `send_mod_event(event, strArg, numArg, formid)` | Sends a mod event to Papyrus (receive using `RegisterForModEvent`)       |
 | `log_info(message)`                             | Writes an info message to `DynamicDialogueReplacer.log`                  |
 | `log_error(message)`                            | Writes an error message to `DynamicDialogueReplacer.log`                 |
